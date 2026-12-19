@@ -1,0 +1,9 @@
+pandas
+requests
+pydantic
+python-dotenv
+matplotlib
+seaborn
+folium
+openpyxl
+jupyter
