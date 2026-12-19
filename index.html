@@ -1231,13 +1231,21 @@ function renderOverviewMap() {
 async function loadData(showMessage = false) {
   $("status").textContent = "SYNCING LIVE FEED";
   try {
-    const embeddedApiKey = "11be2b95414f1e231600092cc3ff7148";
-    const url = `https://firms.modaps.eosdis.nasa.gov/api/area/csv/${embeddedApiKey}/VIIRS_NOAA20_NRT/world/1?_t=${new Date().getTime()}`;
-
-    const response = await fetch(url, { cache: "no-store" });
+        const response = await fetch("/api/firms?days=1");
     if (!response.ok) throw new Error("HTTP " + response.status);
-    const text = await response.text();
-    parseCSV(text);
+    const json = await response.json();
+    const all = json.data || [];
+    const step = Math.max(1, Math.ceil(all.length / 3000));
+    fires = all.filter((_, i) => i % step === 0).map(f => ({
+      latitude: f.latitude,
+      longitude: f.longitude,
+      brightness: f.brightness,
+      risk: f.brightness >= 360 ? "Extreme" : f.brightness >= 330 ? "High" : f.brightness >= 310 ? "Moderate" : "Low",
+      region: getRegion(f.latitude, f.longitude)
+    }));
+    if (!fires.length) return loadMockData();
+    updateDashboard();
+    evaluateSmartAlerts();
 
     $("status").textContent = "SATELLITE LIVE";
     if (showMessage) toast("Live telemetry synchronized successfully.");
