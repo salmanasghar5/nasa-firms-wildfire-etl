@@ -1231,7 +1231,7 @@ function renderOverviewMap() {
 async function loadData(showMessage = false) {
   $("status").textContent = "SYNCING LIVE FEED";
   try {
-        const response = await fetch("/api/firms?days=1");
+        const response = await fetch("/api/firms?days=1&source=VIIRS_NOAA20_NRT");
     if (!response.ok) throw new Error("HTTP " + response.status);
     const json = await response.json();
     const all = json.data || [];
