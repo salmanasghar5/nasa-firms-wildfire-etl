@@ -25,7 +25,7 @@ Fire risk severity is classified in `api/firms.js` using **Fire Radiative Power 
 All sensitive credentials are stored server-side in **Vercel Environment Variables** and accessed via `process.env` inside `api/`:
 
 - `FIRMS_MAP_KEY` — NASA FIRMS API map key used by `api/firms.js` and `api/satellites.js`.
-- `DISCORD_WEBHOOK_URL` — Discord channel webhook URL used by `api/alert.js`.
+- `DISCORD_WEBHOOK_URL` — Discord channel webhook URL used by `api/alert.js`. 
 
 ### API Endpoints
 
