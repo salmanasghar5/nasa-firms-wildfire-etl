@@ -41,3 +41,14 @@ All sensitive credentials are stored server-side in **Vercel Environment Variabl
 4. Copy `.env.example` to `.env` and add your own keys.
 5. Run the pipeline cell in `Nasa_WildFire.ipynb`, then the EDA cell.
 6. Print the summary numbers: `.venv\Scripts\python eda_summary.py
+
+## EDA Findings
+Based on a random sample of 200 validated detections from NASA FIRMS (19 December 2026).
+
+- **Brightness:** the average was 314.23 K and the median was 308.05 K. The highest was 367.00 K.
+- **Risk tiers:** 5% Extreme, 20% High, 53% Moderate and 22% Low.
+- **Location:** 100% of the detections were north of the equator.
+- **Hottest detection:** latitude 67.54965, longitude 83.20170.
+- **Limitation:** this is one day of data from one satellite, so it does not show long-term trends.
+
+The notebook sets risk tiers by brightness: Extreme above 350 K, High above 325 K, Moderate above 300 K. The website uses Fire Radiative Power instead.
