@@ -32,3 +32,12 @@ All sensitive credentials are stored server-side in **Vercel Environment Variabl
 - `GET /api/firms?source=VIIRS_SNPP_NRT&days=1` — Returns validated JSON detections with FRP risk classifications.
 - `GET /api/satellites` — Returns raw `VIIRS_NOAA20_NRT` CSV telemetry.
 - `POST /api/alert` — Dispatches manual or automatic high/extreme-risk alerts to Discord.
+
+## Run Locally
+
+1. Clone the repository and open the folder.
+2. Create a virtual environment: `python -m venv .venv`
+3. Install the libraries: `.venv\Scripts\python -m pip install -r requirements.txt`
+4. Copy `.env.example` to `.env` and add your own keys.
+5. Run the pipeline cell in `Nasa_WildFire.ipynb`, then the EDA cell.
+6. Print the summary numbers: `.venv\Scripts\python eda_summary.py
