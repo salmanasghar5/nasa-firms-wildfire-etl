@@ -81,7 +81,7 @@
         "import openpyxl\n",
         "import pandas as pd\n",
         "import requests\n",
-        "from pydantic import BaseModel, Field, ValidationErrors\n",
+        "from pydantic import BaseModel, Field, ValidationError\n",
         "\n",
         "# --- STEP 1: FETCH LIVE TELEMETRY FROM NASA FIRMS ---\n",
         "import os\n",
